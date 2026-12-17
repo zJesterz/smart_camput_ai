@@ -26,7 +26,20 @@ SYLLABUS / NOTES:
 
 PAST PAPERS:
 {clip(combined, 40000)}"""
-    return ask_json(prompt)
+    data = ask_json(prompt)
+    if isinstance(data, dict):  # model wrapped the list inside an object
+        data = next((v for v in data.values() if isinstance(v, list)), [])
+    cleaned = []
+    for item in data:
+        if not isinstance(item, dict):
+            continue
+        item = {str(k).lower(): v for k, v in item.items()}
+        cleaned.append({
+            "topic": str(item.get("topic") or item.get("unit") or "General"),
+            "marks": item.get("marks", 0),
+            "question": str(item.get("question", "")),
+        })
+    return cleaned
 
 
 def predict_paper(syllabus: str, freq_table: str, pattern: str, total_marks: int) -> str:
