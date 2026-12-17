@@ -24,9 +24,9 @@ def _client():
 
 def ask(prompt: str, json_mode: bool = False) -> str:
     config = types.GenerateContentConfig(response_mime_type="application/json") if json_mode else None
-    response = _client().models.generate_content(model=MODEL, contents=prompt, config=config)
+    client = _client()
+    response = client.models.generate_content(model=MODEL, contents=prompt, config=config)
     return response.text
-
 
 def ask_json(prompt: str):
     raw = ask(prompt, json_mode=True).strip()
