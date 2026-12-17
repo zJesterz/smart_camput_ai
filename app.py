@@ -8,7 +8,7 @@ import m4_trailer
 from extract import extract_text
 
 st.set_page_config(page_title="Campus Learning AI", page_icon="🎓", layout="wide")
-st.title("🎓 Campus Learning AI")
+st.title("Campus Learning AI")
 st.caption("Upload study material and get a summary, quiz, predicted paper, infographic and trailer.")
 
 st.subheader("Study material")
