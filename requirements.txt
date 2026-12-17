@@ -1,0 +1,10 @@
+streamlit>=1.35
+google-genai>=1.0
+pymupdf
+python-docx
+python-pptx
+pandas
+Pillow>=10.1
+gTTS
+moviepy>=2.0
+imageio-ffmpeg
