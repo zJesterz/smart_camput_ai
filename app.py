@@ -8,19 +8,18 @@ import m4_trailer
 from extract import extract_text
 
 st.set_page_config(page_title="Campus Learning AI", page_icon="🎓", layout="wide")
-st.title("Campus Learning AI")
+st.title("🎓 Campus Learning AI")
 st.caption("Upload study material and get a summary, quiz, predicted paper, infographic and trailer.")
 
-with st.sidebar:
-    st.header("Study material")
-    uploaded = st.file_uploader("Upload PDF / DOCX / PPTX / TXT", type=["pdf", "docx", "pptx", "txt", "md"])
-    material = ""
-    if uploaded:
-        try:
-            material = extract_text(uploaded)
-            st.success(f"Read {len(material):,} characters")
-        except Exception as exc:
-            st.error(f"Could not read file: {exc}")
+st.subheader("Study material")
+uploaded = st.file_uploader("Upload PDF / DOCX / PPTX / TXT", type=["pdf", "docx", "pptx", "txt", "md"])
+material = ""
+if uploaded:
+    try:
+        material = extract_text(uploaded)
+        st.success(f"Read {len(material):,} characters from {uploaded.name}")
+    except Exception as exc:
+        st.error(f"Could not read file: {exc}")
 
 tab1, tab2, tab3, tab4 = st.tabs(
     ["1. Summary & Quiz", "2. Question Paper Predictor", "3. Infographic", "4. Trailer Video"]
@@ -29,7 +28,7 @@ tab1, tab2, tab3, tab4 = st.tabs(
 
 def needs_file(render_fn):
     if not material.strip():
-        st.info("Upload a file in the sidebar to begin.")
+        st.info("Upload a file above to begin.")
         return
     try:
         render_fn(material)
