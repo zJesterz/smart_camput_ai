@@ -8,14 +8,10 @@ import m4_trailer
 from extract import extract_text
 
 st.set_page_config(page_title="Campus Learning AI", page_icon="🎓", layout="wide")
-st.title("🎓 Campus Learning AI")
+st.title("Campus Learning AI")
 st.caption("Upload study material and get a summary, quiz, predicted paper, infographic and trailer.")
 
 with st.sidebar:
-    st.header("Setup")
-    st.session_state["api_key"] = st.text_input("Gemini API key", type="password",
-                                                help="Free key from aistudio.google.com")
-    st.divider()
     st.header("Study material")
     uploaded = st.file_uploader("Upload PDF / DOCX / PPTX / TXT", type=["pdf", "docx", "pptx", "txt", "md"])
     material = ""
